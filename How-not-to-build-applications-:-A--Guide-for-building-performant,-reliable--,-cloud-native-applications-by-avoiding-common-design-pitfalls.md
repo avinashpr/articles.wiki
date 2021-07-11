@@ -1,15 +1,17 @@
 # Introduction
 
-Connection pooling 
+## Connection pooling 
 
-Pagination
+## Pagination
 
-Caching
+## Caching
 
-Indexes
+## Indexes
 
-Migration scripts : do and don'ts
+## Migration scripts : do and don'ts
 
-Observability and metrics
+## Observability and metrics
 
-Cac
+## Throttling and rate limiting
+
+## Synchronous and asynchronous actions 
