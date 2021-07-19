@@ -13,6 +13,9 @@ In short, it's very important to minimize and enforce the limit of data being tr
 
 
 ## Indexes
+As the applications evolves, newer use cases creep-up . Developers will be tempted to add more indexes to improve performance of queries without paying attention to existing indexes. The point to note here is indexes come with cost. Indexes are often stored in disk and copy of this in maintained in-memory for faster access . Any add, update and delete operation requires updation to index and this will impact the performance of these queries. Most of the databases use B-Tree for maintaining the index and changes to data implies rebalancing the B-tree.
+The 
+[Here](https://youtu.be/HubezKbFL7E) is an good content on evils of database indexing.
 
 ## Migration scripts : do and don'ts
 
