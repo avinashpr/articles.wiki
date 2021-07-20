@@ -18,7 +18,8 @@ The performance degrades further when there are parallel updates to table. Parti
 In short, before adding any new index, its very important to analyze the existing index and consider remodeling the persistence layer to serve newer use cases.
 [Here](https://youtu.be/HubezKbFL7E) is an good content on dos and don'ts of database indexing.
 
-## Migration scripts : do and don'ts
+## Migration scripts : do's and don'ts 
+All applications using persistence will have to deal with schema evolution . There are third party solutions like [flywaydb](https://flywaydb.org/) which abstract the complexity of schema evolution across multi instance/ multi schema . Irrespective of the tool used, the schema modifications is done as part of new instance deployment . Any delays in execution of scripts will directly affect the uptime/availability of applications. Tools like flywaydb should be used only for DDL, not for DML. Some time developers might be tempted to use migration scripts for moving around the data or modifying the data. Depending on the amount of records in table these commands will might take seconds to minutes . 
 
 ## Observability and metrics
 
