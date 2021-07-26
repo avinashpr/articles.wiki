@@ -10,6 +10,9 @@ In short, it's very important to minimize and enforce the limit of data being tr
 
 ## Caching
 
+Caching is often seen as "magic wand " for solving all performance issues . This is a gross misconception . Note that adding a centralized caching reduces the testability and maintainability score of the applications . Caching should be added only if there is clear 
+
+Most of the the modern database system have built in cache which serve frequently queried data without any I/O.
 
 
 ## Indexes
