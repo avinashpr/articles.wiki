@@ -10,9 +10,8 @@ In short, it's very important to minimize and enforce the limit of data being tr
 
 ## Caching
 
-Caching is often seen as "magic wand " for solving all performance issues . This is a gross misconception . Note that adding a centralized caching reduces the testability and maintainability score of the applications . Caching should be added only if there is clear 
-
-Most of the the modern database system have built in cache which serve frequently queried data without any I/O.
+Caching is often seen as "magic wand " for solving all performance issues . This is a gross misconception . Note that adding a centralized caching reduces the testability and maintainability score of the applications . Caching should be added only if there is a clear performance benefit. Most of the the modern database system have built in cache and serve frequently queried data without any I/O. With or without caching the network hop to fetch the data cannot be avoided. 
+Then why do we use cache ? Caching ensures scalability and guarantees performance consistency by reducing the load on database.  If the database/persistence can support  X QPS without any CPU or memory spikes and when the QPS exceeds X, caching will help offload most of these queries thus ensuring scalability. 
 
 
 ## Indexes
