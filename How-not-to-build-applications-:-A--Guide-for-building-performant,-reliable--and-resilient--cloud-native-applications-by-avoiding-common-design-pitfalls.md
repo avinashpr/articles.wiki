@@ -11,8 +11,8 @@ In short, it's very important to minimize and enforce the limit of data being tr
 ## Caching
 
 Caching is often seen as "magic wand " for solving all performance issues . This is a gross misconception . Note that adding a centralized caching reduces the testability and maintainability score of the applications . Caching should be added only if there is a clear performance benefit. Most of the the modern database system have built in cache and serve frequently queried data without any I/O. With or without caching the network hop to fetch the data cannot be avoided. 
-Then why do we use cache ? Caching ensures scalability and guarantees performance consistency by reducing the load on database.  If the database/persistence can support  X QPS without any CPU or memory spikes and when the QPS exceeds X, caching will help offload most of these queries thus ensuring scalability. 
 
+Then why do we use cache ? Caching ensures scalability and guarantees performance consistency by reducing the load on database/persistence layer .  If the database/persistence can support  X QPS without any CPU or memory spikes and when the QPS exceeds X, caching will help offload most of these queries thus ensuring scalability. Same thing applies to caching of static contents using CDN, scalability is ensured by decreasing the load  on web servers. 
 
 ## Indexes
 As the applications evolves, newer use cases creep-up . Developers will be tempted to add more indexes to improve performance of queries without paying attention to existing indexes. The point to note here is indexes come with cost. Indexes are often stored in disk and copy of this in maintained in-memory for faster access . Any add, update and delete operation requires updation to index and this will impact the performance of these queries. Most of the databases use B-Tree for maintaining the index and changes to data implies rebalancing the B-tree.
@@ -27,4 +27,6 @@ All applications using persistence will have to deal with schema evolution . The
 
 ## Throttling and rate limiting
 
+
 ## Synchronous and asynchronous actions 
+When designing API and workflow , it is very important to identify operations that have to be synchronous and  operations that have to be asynchronous . All API meant for synchronous operations should be deterministic in nature . Any operation taking longer time to complete will directly impact the end user experience. Operations like bulk load of data via file , uploading of binary data etc , downloading of data are not deterministic (with respect to latency ) and hence it is advisable to make these operations to asynchronous.
