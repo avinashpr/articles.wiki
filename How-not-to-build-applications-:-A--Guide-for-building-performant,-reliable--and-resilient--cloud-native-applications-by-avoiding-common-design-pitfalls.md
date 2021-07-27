@@ -25,6 +25,8 @@ All applications using persistence will have to deal with schema evolution . The
 
 ## Observability and metrics
 
+One of the drawbacks of microservice architecture is introduction of too many failure points.
+
 ## Throttling and rate limiting
 
 
