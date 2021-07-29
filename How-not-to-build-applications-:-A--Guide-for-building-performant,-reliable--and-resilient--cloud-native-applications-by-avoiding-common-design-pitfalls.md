@@ -23,9 +23,9 @@ In short, before adding any new index, its very important to analyze the existin
 ## Migration scripts : do's and don'ts 
 All applications using persistence will have to deal with schema evolution . There are third party solutions like [flywaydb](https://flywaydb.org/) which abstract the complexity of schema evolution across multi instance/ multi schema . Irrespective of the tool used, the schema modifications is done as part of new instance deployment . Any delays in execution of scripts will directly affect the uptime/availability of applications. Tools like flywaydb should be used only for DDL, not for DML. Some time developers might be tempted to use migration scripts for moving around the data or modifying the data. Depending on the amount of records in table , these commands will might take seconds to minutes . This should be avoided at any cost . Even adding of new index also might take few minutes for table with million of records. Migration scripts should be strictly used only for DDL, not for DML. DML should be handled either pre or post deployment.
 
-## Observability and metrics
+## Observability 
 
-One of the drawbacks of microservice architecture is introduction of too many failure points.
+One of the drawbacks of microservice architecture is presence of too many failure points. Even though the  speed of development increases by enable multiple small teams to work in parallel and test before integration, the maintainability,testability monitoring gets complicated. Monitoring system enables alearting to avoid or rectifying know potential failure points, it doesn't help in dealing the unknowns . This is where Observability gains importance. Observability is nothing but the measure of diagnostic capability of entire system cosnistsing of hardware and software . Observability is built using the logs , meterices and traces collected from the distributed system. 
 
 ## Throttling and rate limiting
 
