@@ -6,3 +6,7 @@ Building product groundup and scaling it up to server millions of transaction is
 
 https://zerodha.tech/blog/being-future-ready-with-common-sense/
 
+## All about sharding
+What are the things to consider when sharding the persistance? Here are some pointers
+* https://medium.com/paypal-tech/application-design-considerations-for-sharding-high-volume-databases-429b9455a6c3
+
