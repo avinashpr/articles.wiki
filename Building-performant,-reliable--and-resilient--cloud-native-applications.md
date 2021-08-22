@@ -1,7 +1,7 @@
 # Introduction
  This article is an attempt to capture and highlight the best practises to be followed while building high performant cloud native applications by avoiding common design pitfalls  and following time tested  best practises .
 
-All though most of these comes from me personal experience building applications using java and springboot, these principles can be generalized and applied to any applications irrespective of tech stack.
+All though most of these content comes from my personal experience building applications using java and springboot, these principles can be generalized and applied to any applications irrespective of tech stack.
 
 
 ## Connection pooling 
@@ -24,11 +24,12 @@ In short, before adding any new index, its very important to analyze the existin
 [Here](https://youtu.be/HubezKbFL7E) is an good content on dos and don'ts of database indexing.
 
 ## Migration scripts : do's and don'ts 
-All applications using persistence will have to deal with schema evolution . There are third party solutions like [flywaydb](https://flywaydb.org/) which abstract the complexity of schema evolution across multi instance/ multi schema . Irrespective of the tool used, the schema modifications is done as part of new instance deployment . Any delays in execution of scripts will directly affect the uptime/availability of applications. Tools like flywaydb should be used only for DDL, not for DML. Some time developers might be tempted to use migration scripts for moving around the data or modifying the data. Depending on the amount of records in table , these commands will might take seconds to minutes . This should be avoided at any cost . Even adding of new index also might take few minutes for table with million of records. Migration scripts should be strictly used only for DDL, not for DML. DML should be handled either pre or post deployment.
+All applications using persistence will have to deal with schema evolution . There are third party solutions like [flywaydb](https://flywaydb.org/) which abstract the complexity of schema evolution across multi instance/ multi schema . Irrespective of the tool used, the schema modifications is done as part of new instance deployment . Any delays in execution of scripts will directly affect the uptime/availability of applications. Tools like flywaydb should be used only for DDL, not for DML. Some time developers might be tempted to use migration scripts for moving around the data or modifying the data. Depending on the amount of records in table , these commands might take seconds to minutes . This should be avoided at any cost . Even adding of new index also might take few minutes for table with million of records. Migration scripts should be strictly used only for DDL, not for DML. DML should be handled either pre or post deployment in application.
 
 ## Observability 
 
-One of the drawbacks of microservice architecture is presence of too many failure points. Even though the  speed of development increases by enable multiple small teams to work in parallel and test before integration, the maintainability,testability monitoring gets complicated. Monitoring system enables alearting to avoid or rectifying know potential failure points, it doesn't help in dealing the unknowns . This is where Observability gains importance. Observability is nothing but the measure of diagnostic capability of entire system cosnistsing of hardware and software . Observability is built using the logs , meterices and traces collected from the distributed system. 
+One of the drawbacks of microservice architecture is presence of too many failure points. Even though the  speed of development increases by enable multiple small teams to work in parallel and test in isolation before integration, the maintainability, testability and monitoring aspects gets compromised. 
+Monitoring system enables alerting to avoid or rectifying known potential failure points. it doesn't help in dealing the unknowns . This is where Observability gains importance. Observability is nothing but the measure of diagnostic capability of entire system consisting of hardware and software . Observability is built using the logs , metrics and traces collected from the distributed system. The contents from logs , metrics and traces should be readable, easy to query and correlate. A common guidelines 
 
 ## Throttling and rate limiting
 
