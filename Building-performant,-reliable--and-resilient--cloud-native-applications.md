@@ -1,7 +1,7 @@
 # Introduction
- This article is an attempt to capture and highlight the best practises to be followed while building cloud native applications by avoiding common design pitfalls  and following time tested  best practises .
+ This article is an attempt to capture and highlight the best practises to be followed while building high performant cloud native applications by avoiding common design pitfalls  and following time tested  best practises .
 
-All though most of these comes from me personal experience building applications using java and springboot, these principles can be generalized and applied to any 
+All though most of these comes from me personal experience building applications using java and springboot, these principles can be generalized and applied to any applications irrespective of tech stack.
 
 
 ## Connection pooling 
