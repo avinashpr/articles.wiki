@@ -36,3 +36,6 @@ Monitoring system enables alerting to avoid or rectifying known potential failur
 [Here](https://docs.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern) is a good article on rate limiting.
 ## Synchronous and asynchronous actions 
 When designing API and workflow , it is very important to identify operations that have to be synchronous and  operations that have to be asynchronous . All API meant for synchronous operations should be deterministic in nature . Any operation taking longer time to complete will directly impact the end user experience. Operations like bulk load of data via file , uploading of binary data etc , downloading of data are not deterministic (with respect to latency ) and hence it is advisable to make these operations to asynchronous.
+
+# Conclusion
+End of the day, software architecture is all about trade-off . Some time speed takes precedence over perfection . In this case it's important to keep the components as modular as possible to facilitate refactoring at later point of time. Remember never to sacrifice the [12factor principle ](https://12factor.net/) for building applications. Happy building !!
